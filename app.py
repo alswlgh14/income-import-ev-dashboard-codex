@@ -1098,12 +1098,17 @@ def luxury_view(start, end, groups, options, picked):
             )
 
 
+def open_ev_dashboard():
+    st.session_state.dashboard_page = "전기차 대시보드"
+
+
 def main():
-    st.set_page_config(page_title="국민소득과 고급 수입차", page_icon="🚗", layout="wide",
+    st.set_page_config(page_title="Codex | 소득과 수입차", page_icon="🚗", layout="wide",
                        initial_sidebar_state="expanded")
     page = st.sidebar.radio("페이지", ["기존 대시보드", "전기차 대시보드"], key="dashboard_page")
     if page == "전기차 대시보드":
         from electric_dashboard import render
+        st.caption("Codex · 수입차 등록 분석")
         render()
         return
     st.html(PAGE_CSS)
@@ -1111,6 +1116,11 @@ def main():
     install_reveal()
     start, end, groups, options, picked = sidebar_filters()
 
+    st.html("""<section style="background:#123b40;color:white;border-radius:16px;padding:24px 30px;margin:0 0 12px">
+        <small style="color:#a2e5ce;font-weight:700">Codex · 수입차 등록 분석</small>
+        <h2 style="color:white;margin:8px 0;padding:0">수입 전기차 신규등록</h2>
+        <p style="margin:0;color:#d5e9e3">2025년 10–12월 · 7개 브랜드 · 26개 전기차 모델</p></section>""")
+    st.button("수입 전기차 신규등록 열기 →", type="primary", on_click=open_ev_dashboard)
     st.title("국민소득과 고급 수입차")
     st.markdown("<p class='subtitle'>소득이 늘어난 해, 고급 수입차 등록도 늘었을까?</p>", unsafe_allow_html=True)
     luxury_tab, ev_tab = st.tabs(["고급 수입차", "전기차 비교"])
